@@ -257,3 +257,10 @@ Non-obvious choices, newest last.
 46. **Last launch blockers confirmed (2026-11-01).** Client records are kept for 8 years (under-18s until age 25),
     and clients pay in full when booking with no VAT. `check:placeholders -- --production` now reports nothing
     blocking. The 30 remaining items are warnings in `CLIENT_TODO.md`.
+47. **No default admin password on a real database.** `npm run db:migrate` is run from a laptop against Supabase.
+    That shell isn't in production mode and has no `ADMIN_PASSWORD`, so it would have created the dashboard login
+    with the default password, and Vercel's `ADMIN_*` settings would then have been ignored. Now `ensureAdminUser`
+    refuses the default password whenever `DATABASE_URL` or `MIGRATION_DATABASE_URL` is set, and `db:migrate` skips
+    creating the admin unless `ADMIN_PASSWORD` is given. The live site creates the login from Vercel's settings on
+    the first sign-in attempt. Test: `tests/admin-reset.test.ts`. Anyone who already migrated with the old script
+    should check the `admin_users` table and run `npm run admin:reset` if a login exists (RUNBOOK.md).

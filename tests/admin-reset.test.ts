@@ -52,3 +52,25 @@ describe("admin:reset", () => {
     await expect(resetAdmin(db, { email: "nobody@example.com", reset2fa: true })).rejects.toThrow(/No admin account/);
   });
 });
+
+describe("first admin user", () => {
+  it("never gets the default password on a real database, even from a laptop script (not strict mode)", async () => {
+    await db.delete(adminSessions);
+    await db.delete(auditLog);
+    await db.delete(adminUsers);
+    const saved = { url: process.env.DATABASE_URL, mig: process.env.MIGRATION_DATABASE_URL, pw: process.env.ADMIN_PASSWORD };
+    try {
+      delete process.env.ADMIN_PASSWORD;
+      process.env.MIGRATION_DATABASE_URL = "postgresql://u:p@db.example.supabase.co:5432/postgres";
+      await expect(ensureAdminUser(db)).rejects.toThrow(/ADMIN_PASSWORD/);
+      expect(await db.select().from(adminUsers)).toHaveLength(0);
+      process.env.ADMIN_PASSWORD = "a-real-temporary-password-123";
+      await expect(ensureAdminUser(db)).resolves.toBe(true);
+    } finally {
+      for (const [k, v] of [["DATABASE_URL", saved.url], ["MIGRATION_DATABASE_URL", saved.mig], ["ADMIN_PASSWORD", saved.pw]] as const) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
+  });
+});

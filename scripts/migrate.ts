@@ -35,7 +35,13 @@ async function main() {
   await applyClientDetails(db, { onlyIfEmpty: true });
   const added = await ensureTemplates(db);
   if (added.length) console.log(`✓ Added notification templates: ${added.join(", ")}`);
-  await ensureAdminUser(db);
+  if (url && !process.env.ADMIN_PASSWORD) {
+    // Normal for production: the live site creates the login from Vercel's ADMIN_EMAIL / ADMIN_PASSWORD the first time
+    // the sign-in page is used, so the password never has to be on this machine.
+    console.log("• Dashboard login not created here: the live site creates it from Vercel's ADMIN_* settings at first sign-in");
+  } else {
+    await ensureAdminUser(db);
+  }
   console.log("✓ Database ready");
   await close();
 }

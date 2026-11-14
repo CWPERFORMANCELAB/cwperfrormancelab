@@ -10,8 +10,11 @@ export async function ensureAdminUser(db: Db) {
   if (existing) return false;
   const email = (process.env.ADMIN_EMAIL || business.contact.email).toLowerCase();
   const password = process.env.ADMIN_PASSWORD || "change-me-now";
-  if (isStrict() && password === "change-me-now") {
-    throw new Error("Set ADMIN_PASSWORD before the first production run");
+  // The default password is only for the throwaway local database. Refuse it for any real Postgres too, so running a
+  // script on a laptop against Supabase can't create a production login with a publicly known password.
+  const realDatabase = Boolean(process.env.DATABASE_URL || process.env.MIGRATION_DATABASE_URL);
+  if ((isStrict() || realDatabase) && password === "change-me-now") {
+    throw new Error("Set ADMIN_PASSWORD before creating the admin user on a real database");
   }
   await db.insert(adminUsers).values({
     email,
