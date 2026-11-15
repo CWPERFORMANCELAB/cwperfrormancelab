@@ -30,6 +30,11 @@ export function runtimeMode(env: NodeJS.ProcessEnv = process.env): RuntimeMode {
   return isLocalUrl(env.NEXT_PUBLIC_SITE_URL) ? "local" : "production";
 }
 
+/** `next build` (any worker). Nothing may touch the database then: see getCatalog() and getDb(). */
+export function isBuildPhase(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.NEXT_PHASE === "phase-production-build";
+}
+
 /** Production or preview: no mocks, no embedded DB, no silent fallbacks. */
 export function isStrict(env: NodeJS.ProcessEnv = process.env): boolean {
   return runtimeMode(env) !== "local";

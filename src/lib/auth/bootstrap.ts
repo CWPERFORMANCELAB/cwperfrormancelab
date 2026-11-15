@@ -16,10 +16,15 @@ export async function ensureAdminUser(db: Db) {
   if ((isStrict() || realDatabase) && password === "change-me-now") {
     throw new Error("Set ADMIN_PASSWORD before creating the admin user on a real database");
   }
-  await db.insert(adminUsers).values({
-    email,
-    name: process.env.ADMIN_NAME || business.practitioner.name,
-    passwordHash: await bcrypt.hash(password, 12),
-  });
-  return true;
+  // Two instances can get here at once on a fresh database: the loser's insert is a no-op instead of an error.
+  const inserted = await db
+    .insert(adminUsers)
+    .values({
+      email,
+      name: process.env.ADMIN_NAME || business.practitioner.name,
+      passwordHash: await bcrypt.hash(password, 12),
+    })
+    .onConflictDoNothing({ target: adminUsers.email })
+    .returning({ id: adminUsers.id });
+  return inserted.length > 0;
 }

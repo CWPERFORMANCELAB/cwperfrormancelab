@@ -1,7 +1,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
-import { forbidInStrict, isStrict } from "@/lib/env";
+import { forbidInStrict, isBuildPhase, isStrict } from "@/lib/env";
 import * as schema from "./schema";
 
 /**
@@ -104,6 +104,9 @@ async function bootstrap(db: Db): Promise<Db> {
 }
 
 export function getDb(): Promise<Db> {
+  // The build must never depend on the database (it may be unreachable, and parallel workers would race to bootstrap
+  // it). Anything that reaches here during `next build` is a page that should use seed data or be dynamic.
+  if (isBuildPhase()) return Promise.reject(new Error("getDb() called during `next build`: build-time code must not use the database"));
   if (!g.__cwDb) {
     const url = process.env.DATABASE_URL;
     g.__cwDb = (url ? createPostgres(url) : createPglite())

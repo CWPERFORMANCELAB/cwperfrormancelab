@@ -264,3 +264,15 @@ Non-obvious choices, newest last.
     creating the admin unless `ADMIN_PASSWORD` is given. The live site creates the login from Vercel's settings on
     the first sign-in attempt. Test: `tests/admin-reset.test.ts`. Anyone who already migrated with the old script
     should check the `admin_users` table and run `npm run admin:reset` if a login exists (RUNBOOK.md).
+
+48. **`next build` never touches the database (2026-11-15).** The Vercel build failed: prerendering the service
+    Open Graph images timed out in `getCatalog()` against the remote Supabase pooler, and an earlier build hit
+    `admin_users_email_unique` because parallel build workers each ran `ensureAdminUser()` (via `instrumentation.ts`
+    → `getDb()` → bootstrap). Locally this never showed because builds used in-memory PGlite. Now, when
+    `NEXT_PHASE === "phase-production-build"`: `getCatalog()` returns the catalog from `config/seed-settings.ts` with a
+    short cache life (revalidate 60s), so live pages are refreshed from the database about a minute after each deploy
+    and Christopher's dashboard edits are never hidden for long; `getDb()` rejects outright, so any future build-time
+    database access fails the build loudly instead of hanging; and instrumentation skips its boot-time connection.
+    At runtime nothing changes (`cacheLife("hours")`, `updateTag("catalog")`). `ensureAdminUser()` also inserts with
+    `onConflictDoNothing()` on email, so two instances bootstrapping at once can't crash. Verified by a production-mode
+    build with `DATABASE_URL` pointing at an unresolvable host. Tests: `tests/build-phase.test.ts`.
