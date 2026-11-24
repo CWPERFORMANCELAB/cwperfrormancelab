@@ -113,7 +113,7 @@ const manualSchema = z.object({
   time: z.string().regex(/^\d{2}:\d{2}$/),
   locationType: z.enum(["clinic", "home"]),
   price: z.coerce.number().min(0),
-  payment: z.enum(["in_clinic", "payment_link", "saved_card", "already_paid"]),
+  payment: z.enum(["payment_link", "saved_card", "already_paid"]),
   notes: z.string().optional(),
 });
 

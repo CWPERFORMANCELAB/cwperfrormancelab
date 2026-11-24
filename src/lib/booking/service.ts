@@ -627,7 +627,7 @@ export async function createAdminBooking(
     adminEmail: string;
     locationType?: "clinic" | "home";
     pricePence?: number;
-    payment: "in_clinic" | "payment_link" | "saved_card" | "already_paid";
+    payment: "payment_link" | "saved_card" | "already_paid";
     notes?: string;
     allowOutsideHours?: boolean;
     isDemo?: boolean;
@@ -661,19 +661,19 @@ export async function createAdminBooking(
     }
     await confirmBooking(db, booking.id, { paidPence: 0, now });
   } else {
-    if (args.payment === "already_paid") {
-      await db.insert(payments).values({
-        bookingId: booking.id,
-        clientId: args.clientId,
-        provider: "manual",
-        kind: "payment",
-        amountPence: args.pricePence ?? booking.pricePence,
-        status: "succeeded",
-        description: "Recorded manually",
-        isDemo: args.isDemo ?? false,
-      });
-    }
-    await confirmBooking(db, booking.id, { paidPence: args.payment === "already_paid" ? (args.pricePence ?? booking.pricePence) : 0, now });
+    // already_paid: record the payment so the booking shows as paid.
+    const amount = args.pricePence ?? booking.pricePence;
+    await db.insert(payments).values({
+      bookingId: booking.id,
+      clientId: args.clientId,
+      provider: "manual",
+      kind: "payment",
+      amountPence: amount,
+      status: "succeeded",
+      description: "Recorded manually",
+      isDemo: args.isDemo ?? false,
+    });
+    await confirmBooking(db, booking.id, { paidPence: amount, now });
   }
   await audit(db, { actor: args.adminEmail, action: "booking.create_manual", entityType: "booking", entityId: booking.id, meta: { payment: args.payment } });
   return { booking, holdToken, needsPaymentLink: false as const };

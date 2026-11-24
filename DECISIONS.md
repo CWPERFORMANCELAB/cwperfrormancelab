@@ -276,3 +276,8 @@ Non-obvious choices, newest last.
     At runtime nothing changes (`cacheLife("hours")`, `updateTag("catalog")`). `ensureAdminUser()` also inserts with
     `onConflictDoNothing()` on email, so two instances bootstrapping at once can't crash. Verified by a production-mode
     build with `DATABASE_URL` pointing at an unresolvable host. Tests: `tests/build-phase.test.ts`.
+
+49. **No "Pay in clinic" option for manual bookings (2026-11-24).** At the client's request, the dashboard's
+    New booking form no longer offers "Pay in clinic (confirm now)", which confirmed a booking with nothing paid.
+    Manual bookings are now paid by payment link, saved card, or recorded as already paid. The option is removed from
+    the server action's validation and from `createAdminBooking` too, so it can't be submitted by any route.

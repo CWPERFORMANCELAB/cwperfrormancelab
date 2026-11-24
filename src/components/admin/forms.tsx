@@ -43,7 +43,7 @@ export function ManualBookingForm({ services, clients, today }: { services: { id
     time: "10:00",
     locationType: "clinic" as "clinic" | "home",
     price: String(services[0]?.price ?? 0),
-    payment: "payment_link" as "in_clinic" | "payment_link" | "saved_card" | "already_paid",
+    payment: "payment_link" as "payment_link" | "saved_card" | "already_paid",
     notes: "",
   });
   const [q, setQ] = useState("");
@@ -117,7 +117,6 @@ export function ManualBookingForm({ services, clients, today }: { services: { id
         <L label="Payment">
           <select className="field" value={f.payment} onChange={set("payment")}>
             <option value="payment_link">Send payment link (holds slot 48h)</option>
-            <option value="in_clinic">Pay in clinic (confirm now)</option>
             <option value="saved_card">Charge saved card</option>
             <option value="already_paid">Already paid (record it)</option>
           </select>
