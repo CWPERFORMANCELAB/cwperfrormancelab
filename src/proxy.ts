@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Cheap gate for /admin: no session cookie → login page. Real verification (session in DB, 2FA complete) happens
+ * Cheap gate for /admin: no session cookie → login page. Real verification (session in DB) happens
  * server-side in requireAdmin() on every admin page and server action (DECISIONS.md #10).
  */
 export function proxy(request: NextRequest) {

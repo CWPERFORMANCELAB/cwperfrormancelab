@@ -1,7 +1,7 @@
 "use server";
 
 /**
- * Dashboard mutations. Every action re-verifies the admin session + 2FA (requireAdmin), writes to the audit log,
+ * Dashboard mutations. Every action re-verifies the admin session (requireAdmin), writes to the audit log,
  * and refreshes the router. Changes to services/settings also expire the public "catalog" cache.
  */
 import { and, eq, sql } from "drizzle-orm";

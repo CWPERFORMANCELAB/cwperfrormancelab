@@ -10,7 +10,7 @@ import { decryptJson, decrypt } from "@/lib/crypto";
 export async function GET(_: Request, ctx: RouteContext<"/api/admin/clients/[id]/export">) {
   await connection();
   const s = await currentSession();
-  if (!s || !s.s.mfaVerified) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!s) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id } = await ctx.params;
   const db = await getDb();
   const [c] = await db.select().from(clients).where(eq(clients.id, id));

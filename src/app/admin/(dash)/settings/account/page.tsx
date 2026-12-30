@@ -10,9 +10,8 @@ async function Info() {
   await connection();
   const u = await requireAdmin();
   return (
-    <dl className="grid gap-3 text-sm sm:grid-cols-3">
+    <dl className="grid gap-3 text-sm sm:grid-cols-2">
       <div><dt className="text-xs text-ink/65">Email</dt><dd>{u.email}</dd></div>
-      <div><dt className="text-xs text-ink/65">Two-factor</dt><dd>{u.totpEnabled ? `On · ${u.recoveryCodesHash.length} recovery codes left` : "Off"}</dd></div>
       <div><dt className="text-xs text-ink/65">Last sign in</dt><dd>{u.lastLoginAt ? formatLocal(u.lastLoginAt, "d MMM yyyy HH:mm") : "—"}</dd></div>
     </dl>
   );

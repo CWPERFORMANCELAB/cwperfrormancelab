@@ -7,7 +7,7 @@ import { currentSession } from "@/lib/auth";
 export async function GET(req: NextRequest) {
   await connection();
   const s = await currentSession();
-  if (!s || !s.s.mfaVerified) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!s) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const p = req.nextUrl.searchParams;
   const db = await getDb();
   const rows = await listClients(db, {

@@ -10,7 +10,7 @@ import { siteUrl } from "@/lib/url";
 export async function GET(req: NextRequest) {
   await connection();
   const s = await currentSession();
-  if (!s?.s.mfaVerified) return NextResponse.redirect(siteUrl("/admin/login"));
+  if (!s) return NextResponse.redirect(siteUrl("/admin/login"));
   const jar = await cookies();
   const expected = jar.get("cw_gstate")?.value ?? "";
   const state = req.nextUrl.searchParams.get("state") ?? "";

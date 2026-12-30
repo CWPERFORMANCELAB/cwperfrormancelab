@@ -39,7 +39,6 @@ export default async function setup(project: TestProject) {
   await applyClientDetails(db);
   await ensureAdminUser(db);
   const [admin] = await db.select().from(schema.adminUsers);
-  await db.update(schema.adminUsers).set({ totpEnabled: true });
   const validToken = "e2e-valid-session-token-for-control-only";
   await db.insert(schema.adminSessions).values({ userId: admin.id, tokenHash: sha256(validToken), mfaVerified: true, expiresAt: addMinutes(new Date(), 120) });
 

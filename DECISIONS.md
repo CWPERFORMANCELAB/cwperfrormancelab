@@ -281,3 +281,13 @@ Non-obvious choices, newest last.
     New booking form no longer offers "Pay in clinic (confirm now)", which confirmed a booking with nothing paid.
     Manual bookings are now paid by payment link, saved card, or recorded as already paid. The option is removed from
     the server action's validation and from `createAdminBooking` too, so it can't be submitted by any route.
+
+50. **Two-factor sign-in removed (2026-12-30).** At the client's request the dashboard no longer asks for an
+    authenticator code: a correct email and password signs straight in (12-hour session, as before). Removed: the
+    2FA setup and code pages, TOTP enrolment/verification, recovery codes, the `--reset-2fa` option of
+    `admin:reset`, and the `otpauth`/`qrcode` packages. Kept unchanged: bcrypt passwords, rate limiting (8 tries per
+    15 minutes), DB sessions, audit log of sign-ins and failures, sign-out everywhere on password change, and the
+    break-glass `npm run admin:reset`. The old TOTP columns and `admin_sessions.mfa_verified` stay in the database,
+    unused, so this deploys without a migration (new sessions are written with `mfa_verified = true`). Trade-off,
+    raised with the client before the change: the dashboard holds health records (UK GDPR special category data),
+    and the password is now the only protection, so it must be long, unique and kept in a password manager.

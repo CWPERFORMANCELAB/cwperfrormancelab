@@ -8,7 +8,7 @@ Website, online booking, payments and admin dashboard for **Christopher Williams
 - **Payments:** Stripe Checkout (cards, Apple Pay, Google Pay), deposits / card-on-file, vouchers, discount codes,
   payment links, automatic policy refunds
 - **Notifications:** email (Resend) + SMS (Twilio) confirmations, reminders and follow-ups
-- **Dashboard:** revenue, bookings calendar, CRM, insights, settings, all behind password + 2FA
+- **Dashboard:** revenue, bookings calendar, CRM, insights, settings, all behind a password
 
 Docs: [PLAN.md](PLAN.md) · [DECISIONS.md](DECISIONS.md) · [CLIENT_TODO.md](CLIENT_TODO.md) ·
 [UPDATING-CLIENT-DETAILS.md](UPDATING-CLIENT-DETAILS.md) · [CLIENT-GUIDE.md](CLIENT-GUIDE.md) ·
@@ -31,7 +31,7 @@ and settings from `config/seed-settings.ts`.
 - **Payments** use a built-in *mock checkout* until Stripe keys are set (clearly labelled TEST MODE).
 - **Emails & SMS** are printed to the terminal until Resend/Twilio keys are set.
 - **Dashboard:** http://localhost:3000/admin. Sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` (defaults:
-  the email in `config/business.ts` and `change-me-now`). You'll be asked to set up 2FA on first sign-in.
+  the email in `config/business.ts` and `change-me-now`).
 
 Demo data for the client demo (46 clients, ~350 bookings, vouchers, enquiries):
 
@@ -137,7 +137,7 @@ system runs and is tested without third-party accounts. See [PLAN.md](PLAN.md) a
 ## Security & compliance notes
 
 - Health data (intake, notes, emergency contacts) is encrypted per field with AES-256-GCM on top of disk encryption.
-- Admin: bcrypt password + mandatory TOTP 2FA, recovery codes, DB sessions, rate-limited sign-in.
+- Admin: bcrypt password, DB sessions, rate-limited sign-in (no 2FA, see DECISIONS.md #50).
 - Every view or change of client/booking records is written to the audit log (Dashboard → Settings → Audit log).
 - Client data export (JSON) and erasure (anonymise + delete health data, keep financial records) from the client page.
 - Public forms: validation, honeypot, per-IP rate limits, optional Turnstile.

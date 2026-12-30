@@ -3,7 +3,7 @@
 Procedures for whoever looks after the site. Each one needs production access (Vercel + Supabase). Christopher
 can't do these from the dashboard.
 
-## Admin locked out (lost password, or lost phone *and* recovery codes)
+## Admin locked out (lost password)
 
 There is deliberately no "forgot password" link: the dashboard holds health records, and an email-based reset would
 make the inbox the weakest link. Recovery is a command-line break-glass step instead.
@@ -13,14 +13,13 @@ make the inbox the weakest link. Recovery is a command-line break-glass step ins
 
    ```bash
    DATABASE_URL="<production pooler URL>" DATA_ENCRYPTION_KEY="<prod key>" SESSION_SECRET="<prod secret>" \
-     npm run admin:reset -- --email <admin email> --reset-2fa
+     npm run admin:reset -- --email <admin email>
    ```
 
-   - Omit `--reset-2fa` if he only forgot the password and still has his authenticator app.
-   - The command prints a random temporary password **once**, clears 2FA (if asked), revokes every existing
+   - The command prints a random temporary password **once**, revokes every existing
      session (anyone signed in is signed out), and writes `auth.admin_reset` to the audit log with your OS username.
 3. Give him the temporary password **by phone**, not email or text.
-4. He signs in at `/admin/login`, sets up 2FA again (new QR code + new recovery codes) and changes the password in
+4. He signs in at `/admin/login` and changes the password in
    **Settings → Account & security**.
 5. Clear your shell history if the credentials were typed inline.
 

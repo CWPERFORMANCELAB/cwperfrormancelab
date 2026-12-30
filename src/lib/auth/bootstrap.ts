@@ -4,7 +4,7 @@ import type { Db } from "@/db/client";
 import { adminUsers } from "@/db/schema";
 import { isStrict } from "@/lib/env";
 
-/** Creates the single admin user on first run from ADMIN_EMAIL / ADMIN_PASSWORD. 2FA enrolment is forced at first login. */
+/** Creates the single admin user on first run from ADMIN_EMAIL / ADMIN_PASSWORD. He changes the password after first sign-in. */
 export async function ensureAdminUser(db: Db) {
   const [existing] = await db.select({ id: adminUsers.id }).from(adminUsers).limit(1);
   if (existing) return false;

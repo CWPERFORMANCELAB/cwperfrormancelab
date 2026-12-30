@@ -9,9 +9,9 @@ import { adminSessions, adminUsers } from "@/db/schema";
 import { audit } from "@/lib/audit";
 import { friendlyCode } from "@/lib/crypto";
 
-export type ResetResult = { email: string; temporaryPassword: string; twoFactorCleared: boolean; sessionsRevoked: number };
+export type ResetResult = { email: string; temporaryPassword: string; sessionsRevoked: number };
 
-export async function resetAdmin(db: Db, opts: { email: string; reset2fa: boolean; operator?: string }): Promise<ResetResult> {
+export async function resetAdmin(db: Db, opts: { email: string; operator?: string }): Promise<ResetResult> {
   const email = opts.email.trim().toLowerCase();
   const [user] = await db.select().from(adminUsers).where(eq(sql`lower(${adminUsers.email})`, email));
   if (!user) throw new Error(`No admin account with email ${email}`);
@@ -20,10 +20,7 @@ export async function resetAdmin(db: Db, opts: { email: string; reset2fa: boolea
   const temporaryPassword = friendlyCode(4, 5);
   await db
     .update(adminUsers)
-    .set({
-      passwordHash: await bcrypt.hash(temporaryPassword, 12),
-      ...(opts.reset2fa ? { totpEnabled: false, totpSecretEnc: null, recoveryCodesHash: [] } : {}),
-    })
+    .set({ passwordHash: await bcrypt.hash(temporaryPassword, 12) })
     .where(eq(adminUsers.id, user.id));
   const revoked = await db.delete(adminSessions).where(eq(adminSessions.userId, user.id)).returning({ id: adminSessions.id });
   await audit(db, {
@@ -31,7 +28,7 @@ export async function resetAdmin(db: Db, opts: { email: string; reset2fa: boolea
     action: "auth.admin_reset",
     entityType: "admin",
     entityId: user.id,
-    meta: { email, reset2fa: opts.reset2fa, sessionsRevoked: revoked.length },
+    meta: { email, sessionsRevoked: revoked.length },
   });
-  return { email: user.email, temporaryPassword, twoFactorCleared: opts.reset2fa, sessionsRevoked: revoked.length };
+  return { email: user.email, temporaryPassword, sessionsRevoked: revoked.length };
 }

@@ -15,7 +15,7 @@ const sub = [
   { href: "/admin/settings/discounts", label: "Discount codes", help: "Create and disable codes" },
   { href: "/admin/settings/calendar", label: "Google Calendar", help: "Two-way sync with your calendar" },
   { href: "/admin/settings/packages", label: "Packages", help: "Multi-session blocks (feature flag)" },
-  { href: "/admin/settings/account", label: "Account & security", help: "Password and two-factor" },
+  { href: "/admin/settings/account", label: "Account & security", help: "Email and password" },
   { href: "/admin/settings/placeholders", label: "Placeholder values", help: "What still needs confirming" },
   { href: "/admin/settings/audit", label: "Audit log", help: "Who viewed or changed what" },
 ];

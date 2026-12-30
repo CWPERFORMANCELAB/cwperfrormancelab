@@ -3,8 +3,9 @@
 Your dashboard is at **yourdomain/admin**. It works on your phone too: the main sections are in the bar at the bottom.
 
 ## Signing in
-- Enter your email and password, then the 6-digit code from your authenticator app.
-- Lost your phone? Use one of the recovery codes you saved when you set up 2FA. Each works once.
+- Enter your email and password. Use a long password that you don't use anywhere else, and keep it in a password
+  manager: it's the only thing protecting your clients' records.
+- Forgotten it? Ask whoever looks after the site to reset it (see RUNBOOK.md); there's no email reset link.
 - Change your password: **Settings → Account & security**.
 
 ## Your day at a glance

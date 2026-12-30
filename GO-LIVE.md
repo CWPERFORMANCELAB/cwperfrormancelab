@@ -43,7 +43,7 @@ Tick everything before pointing the domain and Instagram at the new site.
 - [ ] Intake/consent questions reviewed by Christopher
 
 ## Dashboard
-- [ ] Christopher has signed in, set up 2FA and stored recovery codes
+- [ ] Christopher has signed in and changed the temporary password to a long, unique one (in a password manager)
 - [ ] Default `ADMIN_PASSWORD` changed
 - [ ] Google Calendar connected (optional)
 - [ ] **Availability entered** in Dashboard → Availability for the first few weeks (nothing is bookable until he does)
