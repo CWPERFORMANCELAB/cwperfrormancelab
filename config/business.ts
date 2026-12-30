@@ -60,7 +60,7 @@ export const business = {
   locale: "en-GB",
 
   seo: {
-    siteUrl: "https://cwperformancelab.co.uk", // PLACEHOLDER: live domain
+    siteUrl: "https://cwperformancelab.com", // confirmed live domain (2026-12-30)
     defaultTitle: "CW Performance Lab | Sport Rehabilitation, Massage & Recovery in Manchester",
     titleTemplate: "%s | CW Performance Lab",
     keywords: [

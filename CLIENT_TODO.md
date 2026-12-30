@@ -7,7 +7,7 @@ then run `npm run apply:client-details` (for settings/services) and `npm run che
 See **UPDATING-CLIENT-DETAILS.md** for exactly where each detail goes.
 
 **Blocking launch: 0.** The live site won't build until these are confirmed.
-**Can wait: 30.** Safe to launch with; each is hidden or has a safe default until confirmed.
+**Can wait: 29.** Safe to launch with; each is hidden or has a safe default until confirmed.
 
 # Can wait
 
@@ -20,7 +20,6 @@ See **UPDATING-CLIENT-DETAILS.md** for exactly where each detail goes.
 | tiktok | (empty — hidden on the site) | `config/business.ts:52` | TikTok profile URL (optional) |
 | facebook | (empty — hidden on the site) | `config/business.ts:53` | Facebook page URL (optional) |
 | googleReviewUrl | (empty — hidden on the site) | `config/business.ts:56` | Google Business Profile "write a review" link |
-| siteUrl | https://cwperformancelab.co.uk | `config/business.ts:63` | live domain |
 | icoRegistration | (empty — hidden on the site) | `config/business.ts:82` | ICO registration number (likely required — see CLIENT_TODO.md) |
 
 ## Brand
